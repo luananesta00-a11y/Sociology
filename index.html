@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SearchOfReality — Luce &amp; Ombra | Sociologia, Estetica Barocca e Ricerca</title>
+  <meta name="description" content="Esplorazioni tra sociologia dei media, estetica barocca, potere dell'immagine e ricerca della verità oltre l'apparenza. Un progetto di Luana Nestasio · Luce&Ombra · P.A.A.A.S." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cinzel, Playfair Display & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Configurazione Tailwind Custom -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0D0F',
+            velvet: '#16161A',
+            velvetLight: '#1E1E24',
+            ivory: '#F4F1EA',
+            silver: '#A09D96',
+            gold: '#C8A96E',
+            goldLight: '#DFC592',
+            crimson: '#6E1E2A',
+            crimsonLight: '#8E2837'
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            playfair: ['Playfair Display', 'serif'],
+            sans: ['Montserrat', 'sans-serif']
+          },
+          backgroundImage: {
+            'chiaroscuro-radial': 'radial-gradient(circle at 50% 30%, rgba(200, 169, 110, 0.14) 0%, rgba(110, 30, 42, 0.08) 38%, rgba(13, 13, 15, 1) 75%)',
+            'crimson-glow': 'radial-gradient(circle at 80% 20%, rgba(110, 30, 42, 0.22) 0%, rgba(13, 13, 15, 0) 60%)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Dettagli estetici Barocco Contemporaneo & Chiaroscuro */
+    body {
+      background-color: #0D0D0F;
+      color: #F4F1EA;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Cornice ornamentale dorata */
+    .baroque-frame {
+      position: relative;
+      border: 1px solid rgba(200, 169, 110, 0.28);
+      background: linear-gradient(145deg, rgba(22, 22, 26, 0.92), rgba(13, 13, 15, 0.98));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(200, 169, 110, 0.03);
+    }
+
+    .baroque-frame::before,
+    .baroque-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #C8A96E;
+      pointer-events: none;
+      transition: all 0.4s ease;
+    }
+
+    .baroque-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid #C8A96E;
+      border-left: 2px solid #C8A96E;
+    }
+
+    .baroque-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid #C8A96E;
+      border-right: 2px solid #C8A96E;
+    }
+
+    .baroque-frame:hover::before,
+    .baroque-frame:hover::after {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Linea divisoria oro sottile */
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(200,169,110,0) 0%, rgba(200,169,110,0.45) 50%, rgba(200,169,110,0) 100%);
+    }
+
+    /* Raggio di luce teatrale (Caravaggesco) */
+    .light-beam {
+      position: absolute;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%) rotate(-12deg);
+      width: 55vw;
+      height: 120%;
+      background: linear-gradient(180deg, rgba(200, 169, 110, 0.08) 0%, rgba(200, 169, 110, 0.01) 60%, transparent 100%);
+      filter: blur(45px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Animazioni di comparsa allo scorrimento */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scrollbar elegante */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0D0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3A3328;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C8A96E;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- =========================================================
+       1. NAVBAR FISSA GLASSMORPHISM
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-gold/20 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo Brand -->
+      <a href="#home" class="group flex items-center gap-3 focus:outline-none">
+        <span class="w-8 h-8 rounded-full border border-gold/60 flex items-center justify-center text-gold font-cinzel text-sm tracking-widest group-hover:bg-gold group-hover:text-obsidian transition-colors">
+          S
+        </span>
+        <div class="flex flex-col">
+          <span class="font-cinzel text-lg sm:text-xl font-bold tracking-[0.14em] text-ivory group-hover:text-gold transition-colors">
+            SearchOfReality
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-gold/80 hidden sm:block">
+            Luce &amp; Ombra
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigazione Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-medium text-silver">
+        <a href="#manifesto" class="hover:text-gold transition-colors py-2">Manifesto</a>
+        <a href="#canale" class="hover:text-gold transition-colors py-2">Canale</a>
+        <a href="#compendi" class="hover:text-gold transition-colors py-2">Compendi &amp; Ricerche</a>
+        <a href="#diritti" class="hover:text-gold transition-colors py-2">Diritti &amp; Firme</a>
+      </nav>
+
+      <!-- Bottone Menu Mobile -->
+      <button id="mobile-menu-btn" aria-label="Apri menu" class="md:hidden p-2.5 rounded border border-gold/30 text-gold hover:bg-gold/10 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Dropdown Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-velvet/95 backdrop-blur-lg border-b border-gold/25 px-6 py-5 space-y-4">
+      <a href="#manifesto" class="mobile-link block text-xs uppercase tracking-[0.2em] text-ivory hover:text-gold py-2">Manifesto</a>
+      <a href="#canale" class="mobile-link block text-xs uppercase tracking-[0.2em] text-ivory hover:text-gold py-2">Canale</a>
+      <a href="#compendi" class="mobile-link block text-xs uppercase tracking-[0.2em] text-ivory hover:text-gold py-2">Compendi &amp; Ricerche</a>
+      <a href="#diritti" class="mobile-link block text-xs uppercase tracking-[0.2em] text-ivory hover:text-gold py-2">Diritti &amp; Firme</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION (HOME D'IMPATTO)
+       ========================================================= -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-5 sm:px-8 bg-chiaroscuro-radial overflow-hidden">
+    <!-- Fascio di luce teatrale -->
+    <div class="light-beam"></div>
+
+    <!-- Cornice architettonica decorativa sullo sfondo -->
+    <div class="absolute inset-6 sm:inset-12 border border-gold/10 pointer-events-none rounded-sm"></div>
+    <div class="absolute inset-8 sm:inset-16 border border-crimson/20 pointer-events-none rounded-sm"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <!-- Eyebrow Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/35 bg-velvet/70 backdrop-blur-sm mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+        <span class="text-[11px] sm:text-xs font-medium uppercase tracking-[0.25em] text-gold">
+          SEARCHOFREALITY.SH · ARCHIVIO &amp; CANALE
+        </span>
+      </div>
+
+      <!-- Titolo Principale -->
+      <h1 class="font-cinzel text-4xl sm:text-6xl md:text-7xl font-bold tracking-[0.08em] text-ivory leading-tight mb-6 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+        Search<span class="text-gold font-normal italic font-playfair">Of</span>Reality
+      </h1>
+
+      <!-- Ornamento centrale -->
+      <div class="flex items-center justify-center gap-4 my-6">
+        <span class="w-16 sm:w-24 h-[1px] bg-gradient-to-r from-transparent to-gold/70"></span>
+        <span class="text-gold text-sm tracking-[0.35em]">❧ ❦ ❧</span>
+        <span class="w-16 sm:w-24 h-[1px] bg-gradient-to-l from-transparent to-gold/70"></span>
+      </div>
+
+      <!-- Sottotitolo / Manifesto breve -->
+      <p class="font-playfair italic text-lg sm:text-2xl text-ivory/90 max-w-2xl mx-auto leading-relaxed mb-10">
+        «Esplorazioni tra sociologia dei media, estetica barocca, potere dell'immagine e ricerca della verità oltre l'apparenza.»
+      </p>
+
+      <!-- Call To Action -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+        <a href="#canale" class="w-full sm:w-auto px-8 py-4 rounded-sm bg-gold text-obsidian font-semibold text-xs uppercase tracking-[0.22em] hover:bg-goldLight transition-all shadow-[0_0_25px_rgba(200,169,110,0.3)]">
+          Esplora il Canale
+        </a>
+        <a href="#compendi" class="w-full sm:w-auto px-8 py-4 rounded-sm border border-gold/60 text-ivory font-medium text-xs uppercase tracking-[0.22em] hover:bg-gold/10 hover:border-gold transition-all">
+          Leggi i Compendi
+        </a>
+      </div>
+
+      <!-- Firma sintetizzata sotto Hero -->
+      <p class="mt-14 text-[11px] uppercase tracking-[0.3em] text-silver/70">
+        Luana Nestasio · Luce&amp;Ombra · P.A.A.A.S
+      </p>
+    </div>
+  </section>
+
+  <div class="gold-hairline"></div>
+
+  <!-- =========================================================
+       3. SEZIONE MANIFESTO ("LUCE & OMBRA")
+       ========================================================= -->
+  <section id="manifesto" class="relative py-24 sm:py-32 px-5 sm:px-8 bg-obsidian bg-crimson-glow">
+    <div class="max-w-6xl mx-auto reveal">
+      
+      <!-- Intestazione Sezione -->
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">I. La Visione Editoriale</span>
+        <h2 class="font-cinzel text-3xl sm:text-5xl text-ivory mt-3 tracking-wide">
+          Manifesto: <span class="font-playfair italic text-gold">Luce &amp; Ombra</span>
+        </h2>
+      </div>
+
+      <!-- Citazione Teatrale -->
+      <blockquote class="baroque-frame p-8 sm:p-12 rounded-sm mb-14 text-center max-w-4xl mx-auto">
+        <p class="font-playfair italic text-xl sm:text-2xl text-ivory leading-relaxed">
+          “Dove l'apparenza si fa spettacolo e il rumore digitale oscura il pensiero, lo sguardo critico diventa un atto di libertà: separare la luce della consapevolezza dall'ombra della finzione.”
+        </p>
+        <footer class="mt-4 text-xs uppercase tracking-[0.25em] text-gold">
+          — SearchOfReality · Archivio Critico
+        </footer>
+      </blockquote>
+
+      <!-- Narrazione a due colonne -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-14 text-silver leading-relaxed text-sm sm:text-base">
+        <div class="space-y-5 border-l border-gold/30 pl-6">
+          <h3 class="font-cinzel text-lg text-ivory tracking-wider">Smontare i Filtri del Presente</h3>
+          <p>
+            Viviamo immersi in un flusso ininterrotto di segni, narrazioni e modelli imposti. Dalla sociologia dei media alle dinamiche invisibili che governano le relazioni familiari e sociali, <strong class="text-ivory font-medium">SearchOfReality</strong> nasce per interrogare ciò che viene dato per scontato.
+          </p>
+          <p>
+            Analizziamo come le piattaforme digitali, il linguaggio e le strutture di potere influenzino la percezione quotidiana, distinguendo tra l'autenticità dell'essere e la costruzione artificiale del «dover apparire».
+          </p>
+        </div>
+
+        <div class="space-y-5 border-l border-crimsonLight/60 pl-6">
+          <h3 class="font-cinzel text-lg text-ivory tracking-wider">Dal Barocco alla Lucida Realtà</h3>
+          <p>
+            Come nel chiaroscuro seicentesco e nelle corti dell'assolutismo europeo, la messa in scena è da sempre uno strumento di persuasione. Rileggere la storia dell'arte, la moda e gli scambi culturali tra Italia e Francia permette di decifrare i codici visivi della contemporaneità.
+          </p>
+          <p>
+            Unire il rigore dell'analisi sociologica alla profondità dell'estetica classica significa offrire uno spazio di pensiero autonomo, libero da condizionamenti, dedicato a chi sceglie di osservare con lucidità.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="gold-hairline"></div>
+
+  <!-- =========================================================
+       4. SEZIONE CANALE ("SEARCHOFREALITY CHANNEL")
+       ========================================================= -->
+  <section id="canale" class="relative py-24 sm:py-32 px-5 sm:px-8 bg-velvet/40">
+    <div class="max-w-7xl mx-auto reveal">
+      
+      <!-- Intestazione -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">II. Rubriche, Episodi &amp; Saggi</span>
+          <h2 class="font-cinzel text-3xl sm:text-5xl text-ivory mt-3 tracking-wide">
+            SearchOfReality <span class="font-playfair italic text-gold">Channel</span>
+          </h2>
+        </div>
+
+        <!-- Filtri Categoria Interattivi -->
+        <div class="flex flex-wrap gap-2" id="channel-filters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 text-xs uppercase tracking-[0.18em] rounded-sm border border-gold bg-gold text-obsidian font-semibold transition-all">
+            Tutti
+          </button>
+          <button data-filter="sociologia" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.18em] rounded-sm border border-gold/35 text-silver hover:border-gold hover:text-ivory transition-all">
+            Sociologia &amp; Media
+          </button>
+          <button data-filter="barocco" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.18em] rounded-sm border border-gold/35 text-silver hover:border-gold hover:text-ivory transition-all">
+            Estetica Barocca
+          </button>
+          <button data-filter="riflessioni" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.18em] rounded-sm border border-gold/35 text-silver hover:border-gold hover:text-ivory transition-all">
+            Riflessioni
+          </button>
+        </div>
+      </div>
+
+      <!-- Griglia 3 Colonne Episodi / Card -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="channel-grid">
+        
+        <!-- CARD 1 -->
+        <article data-category="sociologia" class="channel-card baroque-frame rounded-sm p-7 flex flex-col justify-between group transition-transform duration-300 hover:-translate-y-1.5">
+          <div>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-gold mb-4">
+              <span>Episodio 01 · Media</span>
+              <span class="px-2.5 py-0.5 bg-crimson/40 border border-crimsonLight/40 text-ivory rounded-sm">Sociologia</span>
+            </div>
+            <h3 class="font-playfair text-2xl text-ivory font-semibold leading-snug mb-4 group-hover:text-gold transition-colors">
+              Oltre lo Schermo: Media, Potere e Percezione
+            </h3>
+            <p class="text-sm text-silver leading-relaxed mb-6">
+              Analisi critica della società dell'immagine: dal determinismo tecnologico di McLuhan e Innis fino all'analisi del discorso di Michel Foucault e ai monopoli della conoscenza.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-gold/15 flex items-center justify-between">
+            <span class="text-xs text-silver/70">Lettura &amp; Audio Note</span>
+            <button onclick="openEpisodeModal(0)" class="text-xs uppercase tracking-[0.2em] text-gold font-semibold hover:text-goldLight flex items-center gap-1.5">
+              Approfondisci <span>→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 2 -->
+        <article data-category="barocco" class="channel-card baroque-frame rounded-sm p-7 flex flex-col justify-between group transition-transform duration-300 hover:-translate-y-1.5">
+          <div>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-gold mb-4">
+              <span>Episodio 02 · Estetica</span>
+              <span class="px-2.5 py-0.5 bg-crimson/40 border border-crimsonLight/40 text-ivory rounded-sm">Barocco</span>
+            </div>
+            <h3 class="font-playfair text-2xl text-ivory font-semibold leading-snug mb-4 group-hover:text-gold transition-colors">
+              Il Teatro dell'Apparenza: Dal Barocco ai Social
+            </h3>
+            <p class="text-sm text-silver leading-relaxed mb-6">
+              Come la meraviglia, la messa in scena e il lusso governano lo sguardo ieri come oggi: dalla corte di Luigi XIV a Versailles fino alla vetrinizzazione digitale contemporanea.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-gold/15 flex items-center justify-between">
+            <span class="text-xs text-silver/70">Ricerca Comparata</span>
+            <button onclick="openEpisodeModal(1)" class="text-xs uppercase tracking-[0.2em] text-gold font-semibold hover:text-goldLight flex items-center gap-1.5">
+              Approfondisci <span>→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 3 -->
+        <article data-category="riflessioni" class="channel-card baroque-frame rounded-sm p-7 flex flex-col justify-between group transition-transform duration-300 hover:-translate-y-1.5">
+          <div>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-gold mb-4">
+              <span>Episodio 03 · Società</span>
+              <span class="px-2.5 py-0.5 bg-crimson/40 border border-crimsonLight/40 text-ivory rounded-sm">Riflessioni</span>
+            </div>
+            <h3 class="font-playfair text-2xl text-ivory font-semibold leading-snug mb-4 group-hover:text-gold transition-colors">
+              Confini e Lucida Realtà
+            </h3>
+            <p class="text-sm text-silver leading-relaxed mb-6">
+              Riflessioni su mentalità sociale, contagio emotivo e indipendenza interiore: come proteggere la propria integrità dalle dinamiche disfunzionali e dalla pressione dell'apparire.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-gold/15 flex items-center justify-between">
+            <span class="text-xs text-silver/70">Saggio Breve</span>
+            <button onclick="openEpisodeModal(2)" class="text-xs uppercase tracking-[0.2em] text-gold font-semibold hover:text-goldLight flex items-center gap-1.5">
+              Approfondisci <span>→</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Banner Call-To-Action Canale -->
+      <div class="mt-14 baroque-frame rounded-sm p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 bg-gradient-to-r from-velvet via-crimson/20 to-velvet">
+        <div class="text-center md:text-left">
+          <p class="text-xs uppercase tracking-[0.25em] text-gold mb-2">Resta connesso agli aggiornamenti</p>
+          <h4 class="font-cinzel text-xl sm:text-2xl text-ivory">Segui le nuove pubblicazioni su SearchOfReality</h4>
+          <p class="text-sm text-silver mt-1">Nuovi approfondimenti periodici su cultura, estetica, comunicazione e osservazione critica.</p>
+        </div>
+        <button onclick="showToast('Canale SearchOfReality aggiunto ai tuoi segnalibri di lettura.')" class="shrink-0 px-7 py-3.5 rounded-sm bg-gold text-obsidian font-semibold text-xs uppercase tracking-[0.2em] hover:bg-goldLight transition-all">
+          Segui il Canale
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="gold-hairline"></div>
+
+  <!-- =========================================================
+       5. SEZIONE COMPENDI & RICERCHE (ARCHIVIO PDF)
+       ========================================================= -->
+  <section id="compendi" class="relative py-24 sm:py-32 px-5 sm:px-8 bg-obsidian">
+    <div class="max-w-5xl mx-auto reveal">
+      
+      <div class="text-center mb-14">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">III. Biblioteca &amp; Documenti</span>
+        <h2 class="font-cinzel text-3xl sm:text-5xl text-ivory mt-3 tracking-wide">
+          Compendi <span class="font-playfair italic text-gold">&amp;</span> Ricerche
+        </h2>
+      </div>
+
+      <!-- Card Pubblicazione Principale -->
+      <div class="baroque-frame rounded-sm p-8 sm:p-12 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Copertina Editoriale Stilizzata -->
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="w-56 h-76 aspect-[3/4] border border-gold/50 bg-gradient-to-b from-crimson/35 via-obsidian to-velvet p-6 flex flex-col justify-between text-center shadow-[0_15px_35px_rgba(0,0,0,0.85)]">
+              <div class="border-b border-gold/30 pb-3">
+                <span class="text-[9px] uppercase tracking-[0.25em] text-gold block">Edizione Archivio</span>
+                <span class="font-cinzel text-xs text-ivory/80 tracking-widest mt-1 block">SearchOfReality</span>
+              </div>
+              <div class="my-auto py-4">
+                <span class="text-gold text-xs tracking-[0.3em] block mb-2">❧</span>
+                <p class="font-playfair italic text-base text-ivory leading-snug">
+                  Sociologia dei Media, Estetica Barocca e Scambi Italia-Francia
+                </p>
+                <span class="text-gold text-xs tracking-[0.3em] block mt-2">❧</span>
+              </div>
+              <div class="border-t border-gold/30 pt-3">
+                <span class="text-[9px] uppercase tracking-[0.2em] text-gold/90 block">Luana Nestasio</span>
+                <span class="text-[8px] uppercase tracking-[0.2em] text-silver block mt-0.5">Luce&amp;Ombra · P.A.A.A.S</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dettagli e Pulsanti -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-block px-3 py-1 border border-gold/40 text-[11px] uppercase tracking-[0.22em] text-gold rounded-sm">
+              Pubblicazione Completa · Edizione 2026
+            </div>
+            <h3 class="font-playfair text-2xl sm:text-3xl text-ivory font-semibold leading-snug">
+              Sociologia dei Media, Estetica Barocca e Scambi Culturali Italia-Francia
+            </h3>
+            <p class="text-sm sm:text-base text-silver leading-relaxed">
+              Compendio interdisciplinare completo su teorie della comunicazione (Innis, McLuhan, Foucault, Postman, Mander), semiologia, analisi del discorso, Barocco romano della Controriforma, classicismo francese di Versailles e sociologia dell'apparenza contemporanea.
+            </p>
+
+            <!-- Indice sintetico -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-ivory/85">
+              <div class="flex items-center gap-2">
+                <span class="text-gold">✦</span> I. Sociologia dei Media e Potere
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-gold">✦</span> II. L'Estetica Barocca Italiana
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-gold">✦</span> III. Filone Francese &amp; Moda
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-gold">✦</span> IV. Media, Famiglia e Benessere
+              </div>
+            </div>
+
+            <div class="pt-4 flex flex-wrap gap-4">
+              <button onclick="openCompendiumModal()" class="px-7 py-3.5 rounded-sm bg-gold text-obsidian font-semibold text-xs uppercase tracking-[0.2em] hover:bg-goldLight transition-all">
+                Consulta l'Estratto
+              </button>
+              <button onclick="downloadSummaryText()" class="px-7 py-3.5 rounded-sm border border-gold/60 text-ivory font-medium text-xs uppercase tracking-[0.2em] hover:bg-gold/10 transition-all">
+                Scarica Scheda di Sintesi
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="gold-hairline"></div>
+
+  <!-- =========================================================
+       6. FOOTER & DIRITTI D'AUTORE
+       ========================================================= -->
+  <footer id="diritti" class="bg-[#09090B] pt-16 pb-14 px-5 sm:px-8 border-t border-gold/30">
+    <div class="max-w-6xl mx-auto text-center space-y-8">
+      
+      <!-- Dominio Badge -->
+      <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full border border-gold/30 bg-velvet/80">
+        <span class="font-cinzel text-sm tracking-[0.25em] text-gold font-semibold">searchofreality.sh</span>
+      </div>
+
+      <!-- Firme Principali -->
+      <div class="space-y-2">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-silver/70">Ideazione, Testi e Direzione</p>
+        <p class="font-cinzel text-lg sm:text-2xl text-ivory tracking-[0.16em]">
+          Luana Nestasio <span class="text-gold mx-2">·</span> Luce&amp;Ombra <span class="text-gold mx-2">·</span> P.A.A.A.S
+        </p>
+      </div>
+
+      <!-- Ornamento -->
+      <div class="text-gold/70 text-xs tracking-[0.4em]">❧ ❦ ❧</div>
+
+      <!-- Dichiarazione Diritti d'Autore -->
+      <div class="max-w-3xl mx-auto p-6 rounded-sm border border-gold/20 bg-velvet/50 text-xs text-silver leading-relaxed">
+        <p class="text-ivory font-medium mb-1">
+          © 2026 Tutti i diritti riservati — Luana Nestasio · Luce&amp;Ombra · P.A.A.A.S
+        </p>
+        <p>
+          Opera e progetto ideati, redatti e tutelati da proprietà intellettuale. Vietata la riproduzione, distribuzione o diffusione, anche parziale, senza espressa autorizzazione dell'Autrice.
+        </p>
+      </div>
+
+      <!-- Link Rapidi Bottom -->
+      <div class="pt-4 flex flex-wrap justify-center gap-6 text-[11px] uppercase tracking-[0.22em] text-silver/60">
+        <a href="#home" class="hover:text-gold transition-colors">Torna in cima</a>
+        <span>·</span>
+        <a href="#manifesto" class="hover:text-gold transition-colors">Manifesto</a>
+        <span>·</span>
+        <a href="#canale" class="hover:text-gold transition-colors">Canale</a>
+        <span>·</span>
+        <a href="#compendi" class="hover:text-gold transition-colors">Compendi</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL DI APPROFONDIMENTO (EPISODI & COMPENDIO)
+       ========================================================= -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md">
+    <div class="baroque-frame rounded-sm max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden bg-velvet">
+      
+      <!-- Header Modal -->
+      <div class="px-6 py-5 border-b border-gold/25 flex items-center justify-between bg-obsidian">
+        <span id="modal-kicker" class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Approfondimento</span>
+        <button onclick="closeModal()" aria-label="Chiudi finestra" class="text-silver hover:text-gold p-1.5 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Corpo Modal -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5 text-sm sm:text-base text-silver leading-relaxed">
+        <h3 id="modal-title" class="font-playfair text-2xl sm:text-3xl text-ivory font-semibold"></h3>
+        <div class="gold-hairline"></div>
+        <div id="modal-body" class="space-y-4"></div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-6 py-4 border-t border-gold/20 bg-obsidian flex items-center justify-between text-xs text-silver/70">
+        <span>© 2026 Luana Nestasio · Luce&amp;Ombra · P.A.A.A.S</span>
+        <button onclick="closeModal()" class="px-4 py-2 bg-gold text-obsidian font-semibold uppercase tracking-[0.18em] rounded-sm hover:bg-goldLight transition-colors">
+          Chiudi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3.5 rounded-sm bg-velvet border border-gold text-ivory text-xs tracking-wider shadow-2xl">
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERATTIVO
+       ========================================================= -->
+  <script>
+    // 1. Menu Mobile Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 2. Filtro Categorie Canale
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const channelCards = document.querySelectorAll('.channel-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Aggiorna stato attivo pulsanti
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-gold', 'text-obsidian', 'font-semibold', 'border-gold');
+          b.classList.add('border-gold/35', 'text-silver');
+        });
+        btn.classList.add('bg-gold', 'text-obsidian', 'font-semibold', 'border-gold');
+        btn.classList.remove('border-gold/35', 'text-silver');
+
+        const selected = btn.getAttribute('data-filter');
+
+        channelCards.forEach(card => {
+          if (selected === 'all' || card.getAttribute('data-category') === selected) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 3. Contenuti dei Modal per gli Episodi del Canale
+    const episodesData = [
+      {
+        kicker: "Episodio 01 · Sociologia & Media",
+        title: "Oltre lo Schermo: Media, Potere e Percezione",
+        paragraphs: [
+          "I mezzi di comunicazione non sono finestre neutre sul mondo, ma architetture culturali che plasmano il modo in cui pensiamo e interpretiamo la realtà. Come osservato da Marshall McLuhan, «il mezzo è il messaggio»: ogni tecnologia estende i nostri sensi ma al tempo stesso ridefinisce i nostri ritmi cognitivi.",
+          "Accanto alla prospettiva tecnologica, l'economia politica dei media mostra come la concentrazione proprietaria e l'industria culturale standardizzino i contenuti. Secondo Michel Foucault, inoltre, chi controlla la produzione dei discorsi esercita il potere di definire ciò che è considerato normale, legittimo o visibile nella società.",
+          "Sviluppare consapevolezza mediatica significa riconoscere i «miti» e le connotazioni nascoste dietro le immagini quotidiane, recuperando autonomia di giudizio."
+        ]
+      },
+      {
+        kicker: "Episodio 02 · Estetica Barocca & Scambi Italia-Francia",
+        title: "Il Teatro dell'Apparenza: Dal Barocco ai Social",
+        paragraphs: [
+          "Nato nella Roma del Seicento come arte della meraviglia, dello stupore e della teatralità, il Barocco trovò nella Francia di Luigi XIV una declinazione politica raffinatissima. A Versailles, l'etichetta, il lusso e l'alta moda orchestrata da Colbert divennero dispositivi di controllo sociale.",
+          "La nobiltà era chiamata a una continua esibizione visiva in cui l'abito e il gesto sostituivano la sostanza politica. Questo meccanismo anticipa sorprendentemente la logica dei social media moderni, dove la costruzione dell'immagine pubblica e il «dover apparire» spesso prevalgono sulla realtà interiore.",
+          "Rileggere il dialogo artistico e sartoriale tra Italia e Francia svela come l'estetica sia sempre un linguaggio del potere."
+        ]
+      },
+      {
+        kicker: "Episodio 03 · Riflessioni Contemporanee",
+        title: "Confini e Lucida Realtà",
+        paragraphs: [
+          "Quando gli ambienti sociali o familiari sono attraversati da tensioni, cinismo e confusione di ruoli, il rischio maggiore è il contagio emotivo: assorbire pesi e modelli disfunzionali che non ci appartengono.",
+          "Tracciare confini emotivi chiari non è un atto di chiusura, ma una scelta di lucidità e sopravvivenza interiore. Significa restituire a ciascuno le proprie responsabilità, proteggere il proprio spazio mentale e coltivare la leggerezza autentica.",
+          "La ricerca della realtà comincia proprio dal coraggio di guardare le cose per ciò che sono, senza filtri né illusioni."
+        ]
+      }
+    ];
+
+    const modal = document.getElementById('reader-modal');
+    const modalKicker = document.getElementById('modal-kicker');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    function openEpisodeModal(index) {
+      const ep = episodesData[index];
+      modalKicker.textContent = ep.kicker;
+      modalTitle.textContent = ep.title;
+      modalBody.innerHTML = ep.paragraphs.map(p => `<p>${p}</p>`).join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openCompendiumModal() {
+      modalKicker.textContent = "Estratto del Compendio · Edizione 2026";
+      modalTitle.textContent = "Sociologia dei Media, Estetica Barocca e Scambi Culturali Italia-Francia";
+      modalBody.innerHTML = `
+        <p><strong class="text-ivory">Sezione I — Sociologia dei Media:</strong> Analisi della cultura alta e popolare, determinismo tecnologico vs. costruttivismo sociale, Harold Innis (media orientati al tempo e allo spazio), Marshall McLuhan (media caldi e freddi), Teoria Critica, Economia Politica, Semiologia (denotazione, connotazione, mito) e Analisi del Discorso di Michel Foucault.</p>
+        <p><strong class="text-ivory">Sezione II — L'Estetica Barocca:</strong> Dalla Controriforma all'assolutismo; Bernini e Borromini in architettura e scultura; il chiaroscuro di Caravaggio; la nascita del melodramma e Antonio Vivaldi.</p>
+        <p><strong class="text-ivory">Sezione III — Il Filone Francese e la Moda:</strong> Le Grand Siècle di Luigi XIV, Versailles, Molière, Racine, Lully e il passaggio del primato della moda dall'Italia alla Francia di Colbert.</p>
+        <p><strong class="text-ivory">Sezione IV — Riflessioni Contemporanee:</strong> Impatto dei media sui minori, psicologia dell'apparenza, confini emotivi e tutela del benessere personale.</p>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Chiudi modal cliccando fuori
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // 4. Download Scheda di Sintesi Testuale
+    function downloadSummaryText() {
+      const content = `SEARCHOFREALITY.SH — SCHEDA DI SINTESI
+Titolo: Compendio di Sociologia dei Media, Estetica Barocca e Scambi Culturali Italia-Francia
+Autrice e Firme: Luana Nestasio · Luce&Ombra · P.A.A.A.S
+
+STRUTTURA DELL'OPERA:
+I. Sociologia dei Media, Cultura e Potere (Innis, McLuhan, Foucault, Semiologia, Teoria Critica)
+II. L'Estetica Barocca Italiana (Bernini, Borromini, Caravaggio, Vivaldi)
+III. Il Filone Francese e la Ricerca Comparata Italia-Francia (Versailles, Luigi XIV, Colbert, Moda ed Etichetta)
+IV. Sintesi delle Riflessioni Contemporanee (Media, Dinamiche Familiari, Confini Emotivi e Benessere)
+
+© 2026 Tutti i diritti riservati — Luana Nestasio · Luce&Ombra · P.A.A.A.S.
+Vietata la riproduzione senza autorizzazione.`;
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'SearchOfReality_Scheda_Compendio.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Scheda di sintesi scaricata correttamente.');
+    }
+
+    // 5. Notifica Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    // 6. Animazione Reveal allo scorrimento
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
