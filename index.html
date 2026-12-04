@@ -1,745 +1,254 @@
-<!DOCTYPE html>
+const HTML_PAGE = `<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SearchOfReality | Luce &amp; Ombra — Sociologia, Estetica &amp; Analisi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>SearchOfReality | Luce &amp; Ombra</title>
   <style>
     :root {
-      --bg-obsidian: #0B0B0D;
-      --bg-velvet: #141418;
-      --bg-card: #1A1A20;
-      --gold-primary: #C8A96E;
-      --gold-light: #E5CFA0;
-      --bordeaux: #6E1E2A;
-      --text-ivory: #F4F1EA;
-      --text-muted: #A6A198;
-      --border-gold: rgba(200, 169, 110, 0.28);
+      --bg: #0b0b0d;
+      --velvet: #141418;
+      --card: #1a1a20;
+      --gold: #c8a96e;
+      --gold-light: #e5cfa0;
+      --bordeaux: #6e1e2a;
+      --text: #f4f1ea;
+      --muted: #a6a198;
+      --border: rgba(200, 169, 110, 0.3);
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-obsidian);
-      color: var(--text-ivory);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.7;
-      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      padding: 2rem 1.2rem 4rem;
     }
-
-    /* Chiaroscuro & Orologia Barocca */
-    .ambient-glow {
-      position: fixed;
-      top: -15%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 900px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(200, 169, 110, 0.11) 0%, rgba(110, 30, 42, 0.06) 45%, transparent 75%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Navbar */
+    .wrap { max-width: 960px; margin: 0 auto; }
     header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 100;
-      background: rgba(11, 11, 13, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-gold);
-    }
-
-    .nav-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 1.1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: 'Cinzel', serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--gold-primary);
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    .logo span {
-      color: var(--text-ivory);
-      font-weight: 500;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.3s ease;
-    }
-
-    nav a:hover {
-      color: var(--gold-primary);
-    }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       text-align: center;
-      padding: 8rem 2rem 5rem;
-      z-index: 1;
-      border-bottom: 1px solid var(--border-gold);
+      padding: 2.8rem 1.2rem;
+      border: 1px solid var(--border);
+      background: linear-gradient(160deg, var(--velvet), #0d0d10);
+      margin-bottom: 2.5rem;
     }
-
-    .hero-inner {
-      max-width: 840px;
-    }
-
-    .eyebrow {
+    .tag {
       display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold-primary);
-      border: 1px solid var(--border-gold);
-      padding: 0.4rem 1.1rem;
-      margin-bottom: 1.8rem;
-      background: rgba(200, 169, 110, 0.05);
-    }
-
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2.5rem, 6vw, 4.6rem);
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      line-height: 1.12;
-      margin-bottom: 1.5rem;
-      background: linear-gradient(135deg, #FFFFFF 20%, var(--gold-light) 65%, var(--gold-primary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-subtitle {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
-      color: var(--text-muted);
-      font-style: italic;
-      margin-bottom: 2.6rem;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .cta-group {
-      display: flex;
-      gap: 1.2rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-primary), #A88446);
-      color: #0B0B0D;
-      padding: 0.9rem 2rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(200, 169, 110, 0.3);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--gold-primary);
-      padding: 0.9rem 2rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1px solid var(--gold-primary);
-      cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .btn-outline:hover {
-      background: rgba(200, 169, 110, 0.12);
-      color: var(--text-ivory);
-    }
-
-    /* Sections */
-    section {
-      position: relative;
-      z-index: 1;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 6rem 2rem;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-tag {
       font-size: 0.75rem;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold-primary);
-      display: block;
-      margin-bottom: 0.7rem;
-    }
-
-    h2 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--text-ivory);
-    }
-
-    .divider {
-      width: 80px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-      margin: 1.2rem auto 0;
-    }
-
-    /* Manifesto */
-    .manifesto-box {
-      background: linear-gradient(145deg, var(--bg-velvet), #0F0F12);
-      border: 1px solid var(--border-gold);
-      padding: 3.5rem;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-
-    .manifesto-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      font-style: italic;
-      color: var(--gold-light);
-      margin-bottom: 1.5rem;
-    }
-
-    .manifesto-text {
-      color: var(--text-muted);
-      max-width: 780px;
-      margin: 0 auto;
-      font-size: 1.02rem;
-    }
-
-    /* Canale Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      padding: 2.3rem;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold-primary);
-    }
-
-    .card-num {
-      font-family: 'Cinzel', serif;
-      font-size: 0.85rem;
-      color: var(--gold-primary);
-      letter-spacing: 0.15em;
-      margin-bottom: 0.8rem;
-      display: block;
-    }
-
-    .card h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.28rem;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.9rem;
       margin-bottom: 1rem;
-      color: var(--text-ivory);
-      line-height: 1.35;
     }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .card-tag {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
       color: var(--gold-light);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 1rem;
-    }
-
-    /* Casi Guidati Interattivi */
-    .cases-container {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .case-item {
-      background: var(--bg-velvet);
-      border: 1px solid var(--border-gold);
-      overflow: hidden;
-    }
-
-    .case-header {
-      padding: 1.8rem 2.2rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      transition: background 0.25s ease;
-    }
-
-    .case-header:hover {
-      background: rgba(200, 169, 110, 0.06);
-    }
-
-    .case-title-wrap h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
-      color: var(--text-ivory);
-      margin-top: 0.3rem;
-    }
-
-    .case-toggle {
-      font-family: 'Cinzel', serif;
-      font-size: 1.4rem;
-      color: var(--gold-primary);
-      transition: transform 0.3s ease;
-    }
-
-    .case-item.active .case-toggle {
-      transform: rotate(45deg);
-    }
-
-    .case-body {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.45s ease;
-      background: #101014;
-      border-top: 1px solid rgba(200, 169, 110, 0.15);
-    }
-
-    .case-item.active .case-body {
-      max-height: 900px;
-    }
-
-    .case-content {
-      padding: 2.2rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.4rem;
-    }
-
-    .case-block h4 {
-      font-family: 'Cinzel', serif;
-      font-size: 0.9rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold-primary);
-      margin-bottom: 0.5rem;
-    }
-
-    .case-block p, .case-block li {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    .case-block ul {
-      padding-left: 1.2rem;
-    }
-
-    .case-block li {
-      margin-bottom: 0.45rem;
-    }
-
-    .case-questions {
-      background: rgba(110, 30, 42, 0.16);
-      border-left: 3px solid var(--bordeaux);
-      padding: 1.2rem 1.5rem;
-    }
-
-    /* Compendio Banner */
-    .compendio-card {
-      background: linear-gradient(125deg, #191518 0%, #121216 60%, #1F1714 100%);
-      border: 1px solid var(--gold-primary);
-      padding: 3.2rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-
-    .compendio-info {
-      max-width: 680px;
-    }
-
-    .compendio-info h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.65rem;
-      color: var(--gold-light);
-      margin: 0.5rem 0 1rem;
-    }
-
-    .compendio-info p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border-gold);
-      background: #08080A;
-      padding: 4rem 2rem 3rem;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .footer-brand {
-      font-family: 'Cinzel', serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.14em;
-      color: var(--gold-primary);
+      letter-spacing: 0.05em;
       margin-bottom: 0.8rem;
     }
-
-    .signatures {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      margin: 1.5rem 0;
-      font-family: 'Cinzel', serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.14em;
-      color: var(--text-ivory);
+    .sub {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 1.6rem;
+      font-size: 1rem;
     }
-
-    .signatures span {
-      padding: 0.35rem 1rem;
-      border: 1px solid var(--border-gold);
-      background: rgba(200, 169, 110, 0.05);
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.6rem;
-      flex-wrap: wrap;
-      margin: 1.5rem 0;
-      font-size: 0.85rem;
-    }
-
-    .social-links a {
-      color: var(--gold-light);
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #0b0b0d;
       text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.25s ease;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      margin: 0.25rem;
+      font-size: 0.9rem;
     }
-
-    .social-links a:hover {
-      border-color: var(--gold-primary);
+    .btn-ghost {
+      display: inline-block;
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      margin: 0.25rem;
+      font-size: 0.9rem;
     }
-
-    .copyright {
-      max-width: 720px;
-      margin: 1.5rem auto 0;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.6;
+    .section-title {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 2.2rem 0 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
     }
-
-    @media (max-width: 768px) {
-      nav ul { display: none; }
-      .manifesto-box, .compendio-card { padding: 2rem 1.5rem; }
-      .case-header { padding: 1.4rem 1.5rem; }
-      .case-content { padding: 1.5rem; }
+    .case {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.6rem;
+      margin-bottom: 1.3rem;
+      border-radius: 6px;
     }
+    .case-num {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .case h2 {
+      color: var(--text);
+      font-size: 1.25rem;
+      margin-bottom: 0.8rem;
+    }
+    .case h3 {
+      color: var(--gold-light);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0.9rem 0 0.35rem;
+    }
+    .case p, .case li { color: var(--muted); font-size: 0.96rem; }
+    .case ul { padding-left: 1.2rem; }
+    .case li { margin-bottom: 0.35rem; }
+    .questions {
+      margin-top: 0.9rem;
+      background: rgba(110, 30, 42, 0.2);
+      border-left: 3px solid var(--bordeaux);
+      padding: 0.85rem 1.1rem;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin: 0.9rem 0;
+    }
+    .links a { color: var(--gold-light); text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    .copy { max-width: 720px; margin: 0.8rem auto 0; font-size: 0.8rem; }
   </style>
 </head>
 <body>
-  <div class="ambient-glow"></div>
-
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">SearchOf<span>Reality</span></a>
-      <nav>
-        <ul>
-          <li><a href="#manifesto">Manifesto</a></li>
-          <li><a href="#canale">Canale</a></li>
-          <li><a href="#casi-guidati">Casi Guidati</a></li>
-          <li><a href="#compendi">Compendi</a></li>
-          <li><a href="#diritti">Diritti</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-inner">
-      <span class="eyebrow">Luce &amp; Ombra · Osservatorio Critico</span>
+  <div class="wrap">
+    <header>
+      <span class="tag">Luce &amp; Ombra · Osservatorio Critico</span>
       <h1>SearchOfReality</h1>
-      <p class="hero-subtitle">
-        Tra sociologia dei media, chiaroscuro barocco, analisi psico-sociale e ricerca della verità oltre il teatro dell’apparenza.
-      </p>
-      <div class="cta-group">
-        <a href="#casi-guidati" class="btn-gold">Esplora i Casi Guidati</a>
-        <a href="#compendi" class="btn-outline">Leggi il Compendio PDF</a>
-      </div>
-    </div>
-  </section>
+      <p class="sub">Sociologia dei media, estetica barocca, analisi psico-sociale e casi guidati per leggere la realtà oltre la messa in scena.</p>
+      <a class="btn" href="#casi-guidati">Vai ai Casi Guidati</a>
+      <a class="btn-ghost" href="/compendio_sociologia_barocco.pdf" target="_blank">Compendio PDF</a>
+    </header>
 
-  <section id="manifesto">
-    <div class="section-header">
-      <span class="section-tag">La Visione</span>
-      <h2>Manifesto Luce &amp; Ombra</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="manifesto-box">
-      <p class="manifesto-quote">«Dove l'apparenza costruisce scenografie per incantare lo sguardo, l'analisi critica accende la luce sulle dinamiche reali.»</p>
-      <p class="manifesto-text">
-        <strong>SearchOfReality</strong> nasce per indagare i meccanismi invisibili che modellano la percezione individuale e collettiva: dai monopoli dell'informazione e dai codici della semiologia fino all'estetica del potere nel Barocco europeo e alle dinamiche psicologiche contemporanee. Un luogo di studio, osservazione e consapevolezza.
-      </p>
-    </div>
-  </section>
+    <section id="casi-guidati">
+      <h2 class="section-title">Casi Guidati di Analisi</h2>
 
-  <section id="canale">
-    <div class="section-header">
-      <span class="section-tag">Rubriche &amp; Episodi</span>
-      <h2>SearchOfReality Channel</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="grid-3">
-      <article class="card">
-        <div>
-          <span class="card-num">EPISODIO 01</span>
-          <h3>Oltre lo Schermo: Media, Potere e Percezione</h3>
-          <p>Come il mezzo plasma il messaggio e quali filtri culturali orientano lo sguardo quotidiano tra determinismo tecnologico e costruzione sociale.</p>
+      <article class="case">
+        <span class="case-num">Caso Guidato 01 · Media &amp; Infanzia</span>
+        <h2>L'Eco degli Schermi e l'Identità in Crescita</h2>
+        <h3>Scenario</h3>
+        <p>Un minore in età scolare cresce in un contesto domestico segnato da forte instabilità emotiva e incoerenza educativa. L'adulto di riferimento alterna l'uso libero e non mediato dello smartphone a rimproveri bruschi e sfoghi di frustrazione; fuori casa il bambino assume atteggiamenti spavaldi, imitando frasi aggressive e fantasie sproporzionate per la sua età.</p>
+        <h3>Chiave di lettura</h3>
+        <ul>
+          <li><strong>Apprendimento per modellamento:</strong> i più piccoli assorbono i copioni relazionali quotidiani e usano l'aggressività verbale come corazza.</li>
+          <li><strong>Schermi senza filtro:</strong> l'esposizione precoce ai social introduce pose e linguaggi adulti replicati senza filtri.</li>
+          <li><strong>Spostamento emotivo:</strong> le tensioni non regolate dell'adulto rischiano di pesare sul minore.</li>
+        </ul>
+        <div class="questions">
+          <h3>Domande guida</h3>
+          <p>Come distinguere la ricerca di autonomia dall'imitazione di un modello sregolato? Quali confini deve tenere chi osserva dall'esterno senza farsi travolgere?</p>
         </div>
-        <div class="card-tag">Sociologia dei Media · Analisi</div>
       </article>
 
-      <article class="card">
-        <div>
-          <span class="card-num">EPISODIO 02</span>
-          <h3>Il Teatro dell'Apparenza: Dal Barocco ai Social</h3>
-          <p>Dalla meraviglia scenografica di Roma e Versailles alla messa in scena digitale contemporanea: estetica, moda e controllo dell'immagine.</p>
+      <article class="case">
+        <span class="case-num">Caso Guidato 02 · Dinamiche Relazionali</span>
+        <h2>La Maschera del Vittimismo e i Confini Emotivi</h2>
+        <h3>Scenario</h3>
+        <p>In un legame familiare stretto, una figura adulta comunica quasi solo tramite lamentele continue, attribuzione di colpe all'esterno e richieste pratiche gravose, chiudendo con scuse formali che lasciano l'altro svuotato e carico di sensi di colpa.</p>
+        <h3>Chiave di lettura</h3>
+        <ul>
+          <li><strong>Scarico emotivo ricorsivo:</strong> la lamentela costante trasferisce ansia e peso su chi ascolta invece di cercare soluzioni.</li>
+          <li><strong>Svalutazione sistematica:</strong> criticare chi offre supporto o l'ambiente esterno serve a evitare il confronto con le proprie responsabilità.</li>
+          <li><strong>Tutela dei confini:</strong> riconoscere la dinamica permette di scegliere un distacco sano.</li>
+        </ul>
+        <div class="questions">
+          <h3>Domande guida</h3>
+          <p>Dove finisce l'empatia e dove inizia il logoramento personale? Quali confini interrompono il circolo del senso di colpa?</p>
         </div>
-        <div class="card-tag">Storia &amp; Estetica · Italia-Francia</div>
       </article>
 
-      <article class="card">
-        <div>
-          <span class="card-num">EPISODIO 03</span>
-          <h3>Confini e Lucida Realtà</h3>
-          <p>Riconoscere le dinamiche relazionali disfunzionali, interrompere il contagio emotivo e difendere il proprio spazio interiore.</p>
+      <article class="case">
+        <span class="case-num">Caso Guidato 03 · Semiologia &amp; Cultura</span>
+        <h2>Dal Teatro Barocco ai Filtri Digitali: L'Estetica dell'Apparenza</h2>
+        <h3>Scenario</h3>
+        <p>Nella cultura digitale contemporanea, l'immagine pubblica appare spesso rigida e costruita per mostrare perfezione, generando omologazione e distanza dall'autenticità.</p>
+        <h3>Chiave di lettura</h3>
+        <ul>
+          <li><strong>Messa in scena e potere:</strong> come nelle corti barocche tra Italia e Francia sfarzo e meraviglia affermavano status e controllo, oggi i feed funzionano come palcoscenici.</li>
+          <li><strong>Connotazione e mito:</strong> le immagini costruiscono modelli sociali che possono generare inadeguatezza.</li>
+          <li><strong>Ritorno al reale:</strong> distinguere tra scenografia e autenticità per leggere ciò che resta fuori campo.</li>
+        </ul>
+        <div class="questions">
+          <h3>Domande guida</h3>
+          <p>In che modo la pressione dell'apparenza riduce la spontaneità? Cosa resta quando si spengono i riflettori?</p>
         </div>
-        <div class="card-tag">Psicologia Sociale · Confini</div>
       </article>
-    </div>
-  </section>
+    </section>
 
-  <section id="casi-guidati">
-    <div class="section-header">
-      <span class="section-tag">Laboratorio Psico-Sociale</span>
-      <h2>Casi Guidati di Analisi</h2>
-      <div class="divider"></div>
-    </div>
-
-    <div class="cases-container">
-      <!-- Caso 1 -->
-      <div class="case-item active">
-        <div class="case-header" onclick="toggleCase(this)">
-          <div class="case-title-wrap">
-            <span class="card-num">CASO GUIDATO 01 · MEDIA &amp; INFANZIA</span>
-            <h3>L'Eco degli Schermi e l'Identità in Crescita</h3>
-          </div>
-          <span class="case-toggle">+</span>
-        </div>
-        <div class="case-body">
-          <div class="case-content">
-            <div class="case-block">
-              <h4>1. Scenario di Osservazione</h4>
-              <p>Un minore in età scolare vive in un contesto domestico caratterizzato da instabilità emotiva e incoerenza educativa. L'adulto alterna l'uso libero e non mediato dello smartphone a rimproveri bruschi e sfoghi di frustrazione. Nei contatti con l'esterno, il bambino assume un atteggiamento spavaldo, replicando frasi aggressive e fantasie sproporzionate per la sua età.</p>
-            </div>
-            <div class="case-block">
-              <h4>2. Chiave di Lettura Psico-Sociale</h4>
-              <ul>
-                <li><strong>Apprendimento per modellamento:</strong> I bambini assorbono i copioni relazionali degli adulti di riferimento; l'aggressività verbale diventa una maschera per apparire forti.</li>
-                <li><strong>Schermi senza mediazione:</strong> L'esposizione precoce ai modelli dei social introduce pose e linguaggi adulti che il minore imita senza filtri critici.</li>
-                <li><strong>Spostamento emotivo:</strong> Quando l'adulto non regola le proprie tensioni, il bambino rischia di farsi carico di un caos che non gli appartiene.</li>
-              </ul>
-            </div>
-            <div class="case-block case-questions">
-              <h4>3. Domande Guida per l'Analisi</h4>
-              <p>Come distinguere la ricerca di autonomia dalla replica di un modello adulto sregolato? Quali confini deve mantenere chi osserva dall'esterno per restare un riferimento sano senza farsi travolgere?</p>
-            </div>
-          </div>
-        </div>
+    <footer>
+      <p><strong>Luana Nestasio · Luce&amp;Ombra · P.A.A.A.S</strong></p>
+      <div class="links">
+        <a href="https://instagram.com/onthin.ice" target="_blank">Instagram @onthin.ice</a>
+        <a href="https://instagram.com/lucfz_er" target="_blank">Instagram @lucfz_er</a>
+        <a href="https://www.wattpad.com/user/SOCUTEBITCH" target="_blank">Wattpad @SOCUTEBITCH</a>
+        <a href="mailto:l.ness222@icloud.com">l.ness222@icloud.com</a>
       </div>
-
-      <!-- Caso 2 -->
-      <div class="case-item">
-        <div class="case-header" onclick="toggleCase(this)">
-          <div class="case-title-wrap">
-            <span class="card-num">CASO GUIDATO 02 · DINAMICHE RELAZIONALI</span>
-            <h3>La Maschera del Vittimismo e i Confini Emotivi</h3>
-          </div>
-          <span class="case-toggle">+</span>
-        </div>
-        <div class="case-body">
-          <div class="case-content">
-            <div class="case-block">
-              <h4>1. Scenario di Osservazione</h4>
-              <p>All'interno di un legame familiare stretto, una figura adulta comunica quasi esclusivamente attraverso lamentele ricorsive, svalutazione di ogni figura di supporto esterna e richieste pratiche gravose, concludendo lo sfogo con scuse formali che lasciano l'interlocutore svuotato e carico di sensi di colpa.</p>
-            </div>
-            <div class="case-block">
-              <h4>2. Chiave di Lettura Psico-Sociale</h4>
-              <ul>
-                <li><strong>Scarico emotivo ricorsivo:</strong> La lamentela costante non cerca una risoluzione pratica, ma trasferisce ansia e peso psicologico su chi ascolta.</li>
-                <li><strong>Svalutazione sistematica:</strong> Criticare operatori, istituzioni e contesto esterno serve a eludere il confronto con le proprie responsabilità.</li>
-                <li><strong>Tutela dei confini:</strong> Riconoscere la «ragnatela» relazionale consente di scegliere il distacco sano come atto di sopravvivenza emotiva.</li>
-              </ul>
-            </div>
-            <div class="case-block case-questions">
-              <h4>3. Domande Guida per l'Analisi</h4>
-              <p>Dove finisce l'empatia verso la fragilità altrui e dove inizia il logoramento personale? Quali strategie comunicative permettono di interrompere il circolo del senso di colpa?</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Caso 3 -->
-      <div class="case-item">
-        <div class="case-header" onclick="toggleCase(this)">
-          <div class="case-title-wrap">
-            <span class="card-num">CASO GUIDATO 03 · SEMIOLOGIA &amp; CULTURA</span>
-            <h3>Dal Teatro Barocco ai Filtri Digitali: L'Estetica dell'Apparenza</h3>
-          </div>
-          <span class="case-toggle">+</span>
-        </div>
-        <div class="case-body">
-          <div class="case-content">
-            <div class="case-block">
-              <h4>1. Scenario di Osservazione</h4>
-              <p>Nella cultura contemporanea governata dalle piattaforme digitali, la rappresentazione di sé appare spesso rigidamente costruita per esibire perfezione e normalità, generando omologazione, distanza emotiva e senso di chiusura sociale.</p>
-            </div>
-            <div class="case-block">
-              <h4>2. Chiave di Lettura Psico-Sociale</h4>
-              <ul>
-                <li><strong>La messa in scena come potere:</strong> Come nelle corti barocche tra Italia e Francia la meraviglia e la moda servivano a affermare status e controllo, oggi i feed digitali operano come palcoscenici permanenti.</li>
-                <li><strong>Connotazione e mito:</strong> Ogni immagine condivisa costruisce un mito sociale che può generare inadeguatezza in chi osserva passivamente.</li>
-                <li><strong>Ritorno al reale:</strong> Decostruire il rumore mediatico permette di distinguere tra scenografia sociale e autenticità umana.</li>
-              </ul>
-            </div>
-            <div class="case-block case-questions">
-              <h4>3. Domande Guida per l'Analisi</h4>
-              <p>In che misura la pressione dell'apparenza sociale riduce la spontaneità individuale? Cosa emerge quando si spengono i riflettori del palcoscenico digitale?</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="compendi">
-    <div class="section-header">
-      <span class="section-tag">Pubblicazioni &amp; Ricerca</span>
-      <h2>Compendio Editoriale</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="compendio-card">
-      <div class="compendio-info">
-        <span class="card-num">DOCUMENTO PDF · EDIZIONE 2026</span>
-        <h3>Sociologia dei Media, Estetica Barocca e Scambi Culturali Italia–Francia</h3>
-        <p>
-          Un percorso completo che intreccia le teorie della comunicazione (McLuhan, Innis, Foucault, semiologia e analisi critica), la rivoluzione artistica del Barocco italiano e francese, la nascita della moda come strumento politico e le riflessioni contemporanee sui media.
-        </p>
-      </div>
-      <div>
-        <a href="compendio_sociologia_barocco.pdf" target="_blank" class="btn-gold">Apri / Scarica PDF</a>
-      </div>
-    </div>
-  </section>
-
-  <footer id="diritti">
-    <div class="footer-brand">SEARCHOFREALITY.SH</div>
-    <p style="color: var(--text-muted); font-size: 0.9rem;">Progetto editoriale, culturale e di ricerca independentemente ideato e curato</p>
-
-    <div class="signatures">
-      <span>Luana Nestasio</span>
-      <span>Luce&amp;Ombra</span>
-      <span>P.A.A.A.S</span>
-    </div>
-
-    <div class="social-links">
-      <a href="https://instagram.com/onthin.ice" target="_blank">Instagram @onthin.ice</a>
-      <a href="https://instagram.com/lucfz_er" target="_blank">Instagram @lucfz_er</a>
-      <a href="https://www.wattpad.com/user/SOCUTEBITCH" target="_blank">Wattpad @SOCUTEBITCH</a>
-      <a href="mailto:l.ness222@icloud.com">l.ness222@icloud.com</a>
-    </div>
-
-    <p class="copyright">
-      © 2026 <strong>Luana Nestasio · Luce&amp;Ombra · P.A.A.A.S</strong> — Tutti i diritti riservati.<br>
-      I testi, i casi guidati, la struttura editoriale e i contenuti collegati al dominio <em>searchofreality.sh</em> sono tutelati dalle leggi sul diritto d'autore e sulla proprietà intellettuale. È vietata qualsiasi riproduzione, distribuzione o utilizzo non autorizzato.
-    </p>
-  </footer>
-
-  <script>
-    function toggleCase(headerEl) {
-      const item = headerEl.parentElement;
-      item.classList.toggle('active');
-    }
-  </script>
+      <p class="copy">© 2026 Luana Nestasio · Luce&amp;Ombra · P.A.A.A.S — Tutti i diritti riservati. È vietata qualsiasi riproduzione o utilizzo non autorizzato.</p>
+    </footer>
+  </div>
 </body>
-</html>
+</html>`;
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
+      const assetResponse = await env.ASSETS.fetch(request);
+      if (assetResponse.status !== 404) {
+        return assetResponse;
+      }
+    }
+
+    if (url.pathname === "/compendio_sociologia_barocco.pdf") {
+      return new Response(
+        "Compendio di Sociologia dei Media, Estetica Barocca e Scambi Culturali Italia-Francia — Luana Nestasio · Luce&Ombra · P.A.A.A.S. Carica il file PDF nella cartella principale del progetto o apri il documento dal repository.",
+        {
+          status: 200,
+          headers: {
+            "content-type": "text/plain; charset=utf-8",
+            "cache-control": "no-cache"
+          }
+        }
+      );
+    }
+
+    return new Response(HTML_PAGE, {
+      status: 200,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-cache"
+      }
+    });
+  }
+};
